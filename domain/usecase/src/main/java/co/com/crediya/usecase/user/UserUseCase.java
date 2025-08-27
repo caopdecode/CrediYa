@@ -43,7 +43,7 @@ public class UserUseCase {
         }
 
         if(!validEmail(user.getEmail())){
-            return Mono.error(new IllegalArgumentException("Invalid email"));
+            return Mono.error(new IllegalArgumentException("Invalid email format"));
         }
 
         if(Objects.isNull(user.getSalary()) || user.getSalary() < 1423500 || user.getSalary() > 15000000){
