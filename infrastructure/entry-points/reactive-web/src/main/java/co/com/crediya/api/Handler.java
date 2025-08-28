@@ -5,6 +5,7 @@ import co.com.crediya.api.mapper.UserMapperApi;
 import co.com.crediya.usecase.user.UserUseCase;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.server.ServerRequest;
@@ -24,12 +25,17 @@ public class Handler {
                 .flatMap(userUseCase::userRegister)
                 .doOnSuccess(user -> log.info("User registered with id: {}", user.getId())) // 👈 aquí sí es User
                 .map(UserMapperApi::toResponse)
-                .flatMap(userResponse -> ServerResponse.ok()
+                .flatMap(userResponse -> ServerResponse
+                        .status(HttpStatus.CREATED)
                         .contentType(MediaType.APPLICATION_JSON)
                         .bodyValue(userResponse))
-                .onErrorResume(e -> {
-                    log.error("User register error", e);
-                    return ServerResponse.badRequest()
+                .onErrorResume(IllegalArgumentException.class, e -> {
+                    if ("Email already registered".equals(e.getMessage())) {
+                        return ServerResponse.status(HttpStatus.CONFLICT) // 409
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .bodyValue("{\"error\":\"" + e.getMessage() + "\"}");
+                    }
+                    return ServerResponse.badRequest() // 400
                             .contentType(MediaType.APPLICATION_JSON)
                             .bodyValue("{\"error\":\"" + e.getMessage() + "\"}");
                 });
