@@ -11,10 +11,10 @@ public class UserResponse {
     private String id;
     private String names;
     private String lastNames;
-    private LocalDate birthDate;
-    private String address;
-    private String contact;
     private String email;
+    private Integer document_id;
+    private String contact;
+    private String id_rol;
     private Double salary;
 }
 

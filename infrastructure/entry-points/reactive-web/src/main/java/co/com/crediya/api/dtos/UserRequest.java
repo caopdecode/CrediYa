@@ -8,9 +8,9 @@ import java.time.LocalDate;
 public class UserRequest {
     private String names;
     private String lastNames;
-    private LocalDate birthDate;
-    private String address;
-    private String contact;
     private String email;
+    private Integer document_id;
+    private String contact;
+    private String id_rol;
     private Double salary;
 }

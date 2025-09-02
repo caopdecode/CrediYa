@@ -37,10 +37,10 @@ class RouterRestTest {
                 .id("123")
                 .names("John")
                 .lastNames("Doe")
-                .birthDate(LocalDate.of(1990, 1, 1))
-                .address("Street 123")
-                .contact("3001234567")
                 .email("john.doe@test.com")
+                .document_id(1098274567)
+                .contact("3001234567")
+                .id_rol("1")
                 .salary(2000000.0)
                 .build();
     }
@@ -49,10 +49,10 @@ class RouterRestTest {
         UserRequest request = new UserRequest();
         request.setNames("John");
         request.setLastNames("Doe");
-        request.setBirthDate(LocalDate.of(1990, 1, 1));
-        request.setAddress("Street 123");
-        request.setContact("3001234567");
         request.setEmail("john.doe@test.com");
+        request.setDocument_id(1098274567);
+        request.setContact("3001234567");
+        request.setId_rol("1");
         request.setSalary(2000000.0);
         return request;
     }
@@ -77,7 +77,7 @@ class RouterRestTest {
     @Test
     void testEmptyFieldShouldReturnBadRequest() {
         UserRequest invalidRequest = buildValidRequest();
-        invalidRequest.setNames(""); // 👈 Campo vacío
+        invalidRequest.setNames("");
 
         Mockito.when(userUseCase.userRegister(any(User.class)))
                 .thenReturn(Mono.error(new IllegalArgumentException("Name is required")));
@@ -112,7 +112,7 @@ class RouterRestTest {
     @Test
     void testInvalidEmailShouldReturnBadRequest() {
         UserRequest invalidRequest = buildValidRequest();
-        invalidRequest.setEmail("invalid-email"); // 👈 Email mal formateado
+        invalidRequest.setEmail("invalid-email");
 
         Mockito.when(userUseCase.userRegister(any(User.class)))
                 .thenReturn(Mono.error(new IllegalArgumentException("Invalid email format")));

@@ -26,24 +26,24 @@ public class UserUseCase {
             return Mono.error(new IllegalArgumentException("Last name is required"));
         }
 
-        if(Objects.isNull(user.getBirthDate()) || user.getBirthDate().toString().isBlank()){
-            return Mono.error(new IllegalArgumentException("Birthdate is required"));
-        }
-
-        if(Objects.isNull(user.getAddress()) || user.getAddress().isBlank()){
-            return Mono.error(new IllegalArgumentException("Address is required"));
-        }
-
-        if(Objects.isNull(user.getContact()) || user.getContact().isBlank()){
-            return Mono.error(new IllegalArgumentException("Contact is required"));
-        }
-
         if(Objects.isNull(user.getEmail()) || user.getEmail().isBlank()){
             return Mono.error(new IllegalArgumentException("Email is required"));
         }
 
         if(!validEmail(user.getEmail())){
             return Mono.error(new IllegalArgumentException("Invalid email format"));
+        }
+
+        if(Objects.isNull(user.getDocument_id()) || user.getDocument_id().toString().isBlank()){
+            return Mono.error(new IllegalArgumentException("Document ID is required"));
+        }
+
+        if(Objects.isNull(user.getContact()) || user.getContact().isBlank()){
+            return Mono.error(new IllegalArgumentException("Contact is required"));
+        }
+
+        if(Objects.isNull(user.getId_rol()) || user.getId_rol().isBlank()){
+            return Mono.error(new IllegalArgumentException("Rol ID is required"));
         }
 
         if(Objects.isNull(user.getSalary()) || user.getSalary() < 1423500 || user.getSalary() > 15000000){
