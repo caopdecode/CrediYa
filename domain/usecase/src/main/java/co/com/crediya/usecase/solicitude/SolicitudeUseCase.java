@@ -40,7 +40,7 @@ public class SolicitudeUseCase {
         }
 
         return typeRepository.existsById(solicitude.getIdTypeFk())
-                .flatMap(existing -> solicitudeRepository.save(solicitude))
+                .flatMap(existing -> solicitudeRepository.saveSolicitude(solicitude))
                         .switchIfEmpty(Mono.error(new IllegalArgumentException("Solicitude doesn't exist")));
     }
 }
