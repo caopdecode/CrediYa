@@ -9,5 +9,5 @@ import org.springframework.data.repository.reactive.ReactiveCrudRepository;
 import reactor.core.publisher.Mono;
 
 public interface TypeReactiveRepository extends ReactiveCrudRepository<TypeEntity, String>, ReactiveQueryByExampleExecutor<TypeEntity> {
-    Mono<Type> existsByIdType(String idType);
+    Mono<Boolean> existsByIdType(String idType);
 }

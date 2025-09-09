@@ -23,7 +23,7 @@ public class TypeReactiveRepositoryAdapter extends ReactiveAdapterOperations<Typ
     }
 
     @Override
-    public Mono<Type> existsById(String id) {
-        return null;
+    public Mono<Boolean> existsById(String id) {
+        return repository.existsById(id);
     }
 }

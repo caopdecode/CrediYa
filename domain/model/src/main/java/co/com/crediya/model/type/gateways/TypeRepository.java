@@ -4,5 +4,5 @@ import co.com.crediya.model.type.Type;
 import reactor.core.publisher.Mono;
 
 public interface TypeRepository {
-    Mono<Type> existsById(String id);
+    Mono<Boolean> existsById(String id);
 }

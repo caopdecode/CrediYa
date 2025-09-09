@@ -8,5 +8,8 @@ import lombok.*;
 public class Type {
     private String idType;
     private String name;
-    private String description;
+    private Double minAmount;
+    private Double maxAmount;
+    private Double interestRate;
+    private String automaticValidation;
 }

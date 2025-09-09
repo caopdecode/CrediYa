@@ -1,31 +1,33 @@
 package co.com.crediya.r2dbc.entity;
 
-import jakarta.persistence.*;
 import lombok.*;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.relational.core.mapping.Column;
+import org.springframework.data.relational.core.mapping.Table;
 
-@Entity
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
+@Table("solicitude_entity")
 public class SolicitudeEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column("solicitue_id")
     private String idSolicitude;
 
-    @Column(nullable = false)
+    @Column("amount")
     private Double amount;
 
-    @Column(nullable = false)
+    @Column("term")
     private String term;
 
-    @Column(nullable = false)
+    @Column("email")
     private String email;
 
-    @Column(nullable = false)
+    @Column("state_id_fk")
     private String idStateFk;
 
-    @Column(nullable = false)
+    @Column("loan_type_id_fk")
     private String idTypeFk;
 }

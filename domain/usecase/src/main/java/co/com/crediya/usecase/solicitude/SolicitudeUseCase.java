@@ -15,9 +15,9 @@ public class SolicitudeUseCase {
     private final TypeRepository typeRepository;
 
     public Mono<Solicitude> solicitudeRegister(Solicitude solicitude){
-        if (Objects.isNull(solicitude.getIdSolicitude()) || solicitude.getIdSolicitude().isBlank()) {
+        /*if (Objects.isNull(solicitude.getIdSolicitude()) || solicitude.getIdSolicitude().isBlank()) {
             solicitude.setIdSolicitude(UUID.randomUUID().toString());
-        }
+        }*/
 
         if(Objects.isNull(solicitude.getAmount()) || solicitude.getAmount().toString().isBlank()){
             return Mono.error(new IllegalArgumentException("Solicitude amount is required"));
@@ -32,7 +32,7 @@ public class SolicitudeUseCase {
         }
 
         if (Objects.isNull(solicitude.getIdStateFk()) || solicitude.getIdStateFk().isBlank()) {
-            solicitude.setIdSolicitude("1");
+            solicitude.setIdStateFk("1");
         }
 
         if (Objects.isNull(solicitude.getIdTypeFk()) || solicitude.getIdTypeFk().isBlank()) {
@@ -40,7 +40,8 @@ public class SolicitudeUseCase {
         }
 
         return typeRepository.existsById(solicitude.getIdTypeFk())
-                .flatMap(existing -> solicitudeRepository.saveSolicitude(solicitude))
-                        .switchIfEmpty(Mono.error(new IllegalArgumentException("Solicitude doesn't exist")));
+                .filter(Boolean::booleanValue)
+                .switchIfEmpty(Mono.error(new IllegalArgumentException("Type doesn't exist")))
+                .flatMap(exists -> solicitudeRepository.saveSolicitude(solicitude));
     }
 }

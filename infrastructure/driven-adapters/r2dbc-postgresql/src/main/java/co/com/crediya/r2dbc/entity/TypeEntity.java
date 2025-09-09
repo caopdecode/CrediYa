@@ -1,21 +1,40 @@
 package co.com.crediya.r2dbc.entity;
 
-import jakarta.persistence.*;
+
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import lombok.*;
-@Entity
+import org.springframework.data.annotation.Id;
+import org.springframework.data.relational.core.mapping.Column;
+import org.springframework.data.relational.core.mapping.Table;
+
+
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
+@Table("type_entity")
 public class TypeEntity {
+
         @Id
-        @GeneratedValue(strategy = GenerationType.UUID)
+        @Column("loan_id_type")
         private String idType;
 
-        @Column(nullable = false)
-        private Double name;
+        @Column("name")
+        private String name;
 
-        @Column(nullable = false)
-        private String description;
+        @Column("min_amount")
+        private Double minAmount;
+
+        @Column("max_amount")
+        private Double maxAmount;
+
+        @Column("interest_rate")
+        private Double interestRate;
+
+        @Column("automatic_validation")
+        private String automaticValidation;
 }
