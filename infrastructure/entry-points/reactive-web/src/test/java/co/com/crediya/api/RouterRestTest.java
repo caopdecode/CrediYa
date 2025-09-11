@@ -41,6 +41,7 @@ class RouterRestTest {
                 .document_id(1098274567)
                 .contact("3001234567")
                 .id_rol("1")
+                .password("password")
                 .salary(2000000.0)
                 .build();
     }
@@ -53,6 +54,7 @@ class RouterRestTest {
         request.setDocument_id(1098274567);
         request.setContact("3001234567");
         request.setId_rol("1");
+        request.setPassword("password");
         request.setSalary(2000000.0);
         return request;
     }

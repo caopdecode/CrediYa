@@ -15,6 +15,7 @@ public class UserResponse {
     private Integer document_id;
     private String contact;
     private String id_rol;
+    private String password;
     private Double salary;
 }
 

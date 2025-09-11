@@ -13,6 +13,7 @@ public class UserMapper {
                 .document_id(user.getDocument_id())
                 .contact(user.getContact())
                 .id_rol(user.getId_rol())
+                .password(user.getPassword())
                 .salary(user.getSalary())
                 .build();
     }
@@ -26,6 +27,7 @@ public class UserMapper {
                 .document_id(entity.getDocument_id())
                 .contact(entity.getContact())
                 .id_rol(entity.getId_rol())
+                .password(entity.getPassword())
                 .salary(entity.getSalary())
                 .build();
     }

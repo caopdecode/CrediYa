@@ -13,6 +13,7 @@ public class UserMapperApi {
                 .document_id(request.getDocument_id())
                 .contact(request.getContact())
                 .id_rol(request.getId_rol())
+                .password(request.getPassword())
                 .salary(request.getSalary())
                 .build();
     }
@@ -26,6 +27,7 @@ public class UserMapperApi {
                 .document_id(user.getDocument_id())
                 .contact(user.getContact())
                 .id_rol(user.getId_rol())
+                .password(user.getPassword())
                 .salary(user.getSalary())
                 .build();
     }

@@ -40,4 +40,7 @@ public class UserEntity {
 
     @Column("salary")
     private Double salary;
+
+    @Column("password")
+    private String password;
 }

@@ -43,6 +43,10 @@ public class UserUseCase {
             return Mono.error(new IllegalArgumentException("Rol ID is required"));
         }
 
+        if(Objects.isNull(user.getPassword()) || user.getPassword().isBlank()){
+            return Mono.error(new IllegalArgumentException("Password is required"));
+        }
+
         if(Objects.isNull(user.getSalary()) || user.getSalary() < 1423500 || user.getSalary() > 15000000){
             return Mono.error(new IllegalArgumentException("Salary have to be between 1423500 and 15.000.000"));
         }
