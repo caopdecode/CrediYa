@@ -14,9 +14,6 @@ public class UserUseCase {
     private final UserRepository userRepository;
 
     public Mono<User> userRegister(User user){
-        if (Objects.isNull(user.getId()) || user.getId().isBlank()) {
-            user.setId(UUID.randomUUID().toString()); // 👈 aquí generamos el UUID
-        }
 
         if(Objects.isNull(user.getNames()) || user.getNames().isBlank()) {
             return Mono.error(new IllegalArgumentException("Name is required"));

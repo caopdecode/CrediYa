@@ -9,10 +9,10 @@ public class UserMapper {
                 .id(user.getId())
                 .names(user.getNames())
                 .lastNames(user.getLastNames())
-                .birthDate(user.getBirthDate())
-                .address(user.getAddress())
-                .contact(user.getContact())
                 .email(user.getEmail())
+                .document_id(user.getDocument_id())
+                .contact(user.getContact())
+                .id_rol(user.getId_rol())
                 .salary(user.getSalary())
                 .build();
     }
@@ -22,10 +22,10 @@ public class UserMapper {
                 .id(entity.getId())
                 .names(entity.getNames())
                 .lastNames(entity.getLastNames())
-                .birthDate(entity.getBirthDate())
-                .address(entity.getAddress())
-                .contact(entity.getContact())
                 .email(entity.getEmail())
+                .document_id(entity.getDocument_id())
+                .contact(entity.getContact())
+                .id_rol(entity.getId_rol())
                 .salary(entity.getSalary())
                 .build();
     }

@@ -9,10 +9,10 @@ public class UserMapperApi {
         return User.builder()
                 .names(request.getNames())
                 .lastNames(request.getLastNames())
-                .birthDate(request.getBirthDate())
-                .address(request.getAddress())
-                .contact(request.getContact())
                 .email(request.getEmail())
+                .document_id(request.getDocument_id())
+                .contact(request.getContact())
+                .id_rol(request.getId_rol())
                 .salary(request.getSalary())
                 .build();
     }
@@ -22,10 +22,10 @@ public class UserMapperApi {
                 .id(user.getId())
                 .names(user.getNames())
                 .lastNames(user.getLastNames())
-                .birthDate(user.getBirthDate())
-                .address(user.getAddress())
-                .contact(user.getContact())
                 .email(user.getEmail())
+                .document_id(user.getDocument_id())
+                .contact(user.getContact())
+                .id_rol(user.getId_rol())
                 .salary(user.getSalary())
                 .build();
     }

@@ -1,39 +1,43 @@
 package co.com.crediya.r2dbc.entity;
 
-import jakarta.persistence.*;
+
 import lombok.*;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.relational.core.mapping.Column;
+import org.springframework.data.relational.core.mapping.Table;
 
 import java.time.LocalDate;
 
-@Entity
+
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
+@Table("user_entity")
 public class UserEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column("id_user")
     private String id;
 
-    @Column(nullable = false)
+    @Column("names")
     private String names;
 
-    @Column(nullable = false)
+    @Column("lastnames")
     private String lastNames;
 
-    @Column(nullable = false)
-    private LocalDate birthDate;
-
-    @Column(nullable = false)
-    private String address;
-
-    @Column(nullable = false)
-    private String contact;
-
-    @Column(nullable = false)
+    @Column("email")
     private String email;
 
-    @Column(nullable = false)
+    @Column("document_id")
+    private Integer document_id;
+
+    @Column("contact")
+    private String contact;
+
+    @Column("id_rol")
+    private String id_rol;
+
+    @Column("salary")
     private Double salary;
 }

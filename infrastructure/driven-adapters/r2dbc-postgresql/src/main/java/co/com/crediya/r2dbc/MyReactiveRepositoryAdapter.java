@@ -30,6 +30,8 @@ public class MyReactiveRepositoryAdapter extends ReactiveAdapterOperations<User,
 
     @Override
     public Mono<User> findByEmail(String email) {
-        return repository.findByEmail(email);
+        return repository.findByEmail(email)
+                .map(UserMapper::toModel);
+
     }
 }
